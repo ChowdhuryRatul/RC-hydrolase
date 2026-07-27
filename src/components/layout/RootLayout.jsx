@@ -1,93 +1,76 @@
-import { Avatar, Divider, Flex, Layout } from "antd";
-import React from "react";
-import { Link, Outlet } from "react-router-dom";
-import RCHydrolaseLogo from "../../assets/RCHydrolase_logo.png";
+import { Link, NavLink, Outlet } from "react-router-dom";
 
 import "./styles.css";
 
-const { Header, Content, Footer } = Layout;
-
-const items2 = ["data filter 1", "data filter 2", "data filter 3"].map(
-  (key) => ({
-    key,
-    label: `Sider ${key}`,
-  })
-);
-
 const RootLayout = () => {
   return (
-    <Layout style={{ minHeight: "100vh" }}>
-      <Header
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          padding: "0px 48px",
-          boxShadow: " 0px 1px 2px rgb(0,0,0,0.5)",
-        }}
-      >
-        <Link to={"/"}>
-          <Flex
-            style={{ color: "black", width: "250px" }}
-            gap={10}
-            justify="center"
-            align="center"
-            className="topnav--brand"
-          >
-            <Avatar shape="square" size={64} src={RCHydrolaseLogo} />
-            <div className="topnav--brand-text">RC-Hydrolase</div>
-          </Flex>
-        </Link>
-        <h2>Reaction Core of Hydrolase Enzymes</h2>
-        <Flex
-          style={{ fontWeight: 100, fontSize: "0.8rem", lineHeight: "20px", width: "250px" }}
-          vertical
-        >
-          <div>(Last Updated: Oct 31, 2024)</div>
-          <div>
-            created by{" "}
-            <a
-              href="https://chowdhurylab.github.io/"
-              target="_blank"
-              rel="noopener"
-            >
-              Chowdhury Lab (Iowa State)
-            </a>
-          </div>
-        </Flex>
-      </Header>
-      <Content
-        style={{
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            padding: "12px 48px",
-            maxWidth: "1260px",
-            flex: 1,
-          }}
-        >
-          <Outlet />
+    <div className="rc-app-shell">
+      <header className="rc-header">
+        <div className="rc-brand">
+          <Link className="rc-brand-home" to="/">
+            <h1>RC-Hydrolase</h1>
+          </Link>
+          <span>Hydrolase reaction-core database within AgriVax.studio</span>
         </div>
-      </Content>
-      <Footer
-        style={{
-          textAlign: "center",
-        }}
-      >
-        {/* <Divider /> */}
+
+        <nav aria-label="RC-Hydrolase navigation">
+          <NavLink
+            className={({ isActive }) =>
+              isActive ? "rc-pill active" : "rc-pill"
+            }
+            end
+            to="/"
+          >
+            Database
+          </NavLink>
+
+          <details className="rc-nav-dropdown">
+            <summary>Guide</summary>
+            <div className="rc-nav-panel">
+              <strong>Use RC-Hydrolase</strong>
+              <ol>
+                <li>Search for a PDB entry or browse the complete database.</li>
+                <li>
+                  Open a record to inspect the full structure, highlighted
+                  reaction core, sequence, and metadata.
+                </li>
+                <li>
+                  Explore reaction-core matches at 60%, 70%, 80%, or 90%
+                  similarity and download the filtered data.
+                </li>
+              </ol>
+              <p>Click any table row to open its structure record.</p>
+            </div>
+          </details>
+
+          <a
+            className="rc-link"
+            href="https://chowdhurylab.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ChowdhuryLab
+          </a>
+
+          <span className="rc-update-chip">Updated Oct 31, 2024</span>
+        </nav>
+      </header>
+
+      <main className="rc-main">
+        <Outlet />
+      </main>
+
+      <footer className="rc-footer">
         RC-Hydrolase ©{new Date().getFullYear()} Created and developed by{" "}
         <a
           href="https://chowdhurylab.github.io/"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           Chowdhury Lab
         </a>
-      </Footer>
-    </Layout>
+      </footer>
+    </div>
   );
 };
 

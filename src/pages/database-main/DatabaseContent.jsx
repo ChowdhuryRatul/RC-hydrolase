@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState } from "react";
 
-import { Divider, Flex, Input, Select, Spin } from "antd";
-import { Link, useNavigate } from "react-router-dom";
+import { Flex, Select, Spin } from "antd";
+import { useNavigate } from "react-router-dom";
 import ContentSiderLayout from "../../components/layout/ContentSiderLayout";
 import PieChart from "../../components/plots/PieChart";
 
@@ -15,31 +15,26 @@ import TablePlot from "../../components/table/TablePlot";
 
 
 const DatabaseContent = () => {
-  const { data, pdbs, isLoading } = useGlobalAppContext();
+  const { pdbs, isLoading } = useGlobalAppContext();
   const [selectedKey, setSelectedKey] = useState(siderItems[0].key);
 
-  const [searchData, setSearchData] = useState([]);
-
-  useEffect(() => {
-    if (pdbs) {
-      setSearchData(
-        pdbs.map((e) => ({
-          value: e.split("_")[0].toUpperCase(),
-          label: (
-            <Flex key={e} gap={6} align="center">
-              <span>{e.split("_")[0].toUpperCase()}</span>
-
-              <span style={{ color: "gray", fontSize: "12px" }}>{e}</span>
-            </Flex>
-          ),
-        }))
-      );
-    }
-  }, [isLoading]);
-
   const navigate = useNavigate();
+  const tableData =
+    pdbs?.map((entry) => {
+      const name = entry.replace(".pdb", "");
+      const portion = name.split("_");
+      return {
+        pdbname: entry,
+        pdbId: portion[0].toUpperCase(),
+        ligand: portion[1],
+        residuePosition: portion[2],
+        ecClass: portion[3],
+        organism: portion[4],
+      };
+    }) ?? [];
+
   return (
-    <>
+    <div className="database-page">
       {isLoading && (
         <Spin
           tip="Loading data..."
@@ -48,88 +43,98 @@ const DatabaseContent = () => {
           fullscreen
         />
       )}
-      <h3>Full RC-Hydrolase Database</h3>
-      <Select
-        style={{
-          width: "100%",
-          marginBottom: "12px",
-        }}
-        placeholder={
-          "Search for a protein in database..."
-        }
-        showSearch
-        suffixIcon={<SearchOutlined />}
-        // filterOption={false}
-        onSearch={() => {
-          // console.log("Implement custom search filter function");
-        }}
-        onSelect={(item) => {
-          // console.log(item);
-          navigate("pdb/" + item);
-        }}
-        // below are all for testing purposes
-        optionFilterProp="value"
-        // onClick={() => {console.log("click")}}
-
-        options={
-          pdbs
-            ? pdbs.map((e) => ({
-                value: e.split("_")[0].toUpperCase(),
-                label: (
-                  <Flex key={e} gap={6} align="center">
-                    <span>{e.split("_")[0].toUpperCase()}</span>
-
-                    <span style={{ color: "gray", fontSize: "12px" }}>{e}</span>
-                  </Flex>
-                ),
-              }))
-            : []
-        }
-      />
-
-      <ContentSiderLayout
-        defaultSelectedKeys={selectedKey}
-        items={siderItems}
-        onClick={(menuObject) => setSelectedKey(menuObject.key)}
-      >
-        <Flex
-          style={{ height: "100%" }}
-          vertical={true}
-          justify="center"
-          align="center"
-          gap={12}
-        >
-          <div style={{ width: "60%", aspectRatio: "1/1" }}>
-            {pdbs && selectedKey && (
-              <PieChart
-                data={getPieChartData(selectedKey, pdbs)}
-                title={nameMapping[selectedKey]}
-              />
-            )}
+      <div className="database-grid">
+        <section>
+          <div className="section-head">
+            <span className="section-badge">SEARCH</span>
+            <div>
+              <h2>Find reaction-core records</h2>
+              <p className="section-copy">
+                Search curated hydrolase structures by PDB ID, then inspect the
+                complete protein, highlighted reaction-core residues, and
+                similarity clusters.
+              </p>
+            </div>
           </div>
-        </Flex>
-      </ContentSiderLayout>
 
-      <Divider />
-      {pdbs && (
-        <div style={{ width: "100%" }}>
-          <TablePlot
-            data={pdbs.map((e) => {
-              const name = e.replace(".pdb", "");
-              const portion = name.split("_");
-              return {
-                pdbname: e,
-                pdbId: portion[0].toUpperCase(),
-                ligand: portion[1],
-                residuePosition: portion[2],
-                ecClass: portion[3],
-                organism: portion[4],
-              };
-            })}
-          />
-        </div>
-      )}
-    </>
+          <div className="panel-card">
+            <div className="panel-heading">
+              <div>
+                <h3>PDB search</h3>
+                <p>Prefix search across RC-Hydrolase structure IDs.</p>
+              </div>
+              <span className="blue-dot" aria-hidden="true" />
+            </div>
+            <Select
+              className="rc-search-select"
+              placeholder="Search for a protein in the database"
+              showSearch
+              suffixIcon={<SearchOutlined />}
+              onSelect={(item) => navigate("pdb/" + item)}
+              optionFilterProp="value"
+              options={
+                pdbs?.map((entry) => ({
+                  value: entry.split("_")[0].toUpperCase(),
+                  label: (
+                    <Flex key={entry} gap={6} align="center">
+                      <strong>{entry.split("_")[0].toUpperCase()}</strong>
+                      <span style={{ color: "gray", fontSize: "12px" }}>
+                        {entry}
+                      </span>
+                    </Flex>
+                  ),
+                })) ?? []
+              }
+            />
+          </div>
+
+          <div className="panel-card">
+            <div className="panel-heading">
+              <div>
+                <h3>Database distribution</h3>
+                <p>
+                  Explore {pdbs?.length.toLocaleString() ?? "—"} unique
+                  structures by annotation.
+                </p>
+              </div>
+              <span className="blue-dot" aria-hidden="true" />
+            </div>
+            <ContentSiderLayout
+              defaultSelectedKeys={selectedKey}
+              items={siderItems}
+              onClick={(menuObject) => setSelectedKey(menuObject.key)}
+            >
+              <div className="chart-frame">
+                {pdbs && selectedKey ? (
+                  <PieChart
+                    data={getPieChartData(selectedKey, pdbs)}
+                    title={nameMapping[selectedKey]}
+                  />
+                ) : null}
+              </div>
+            </ContentSiderLayout>
+          </div>
+        </section>
+
+        <section>
+          <div className="section-head">
+            <span className="section-badge">DATA</span>
+            <div>
+              <h2>RC-Hydrolase database</h2>
+              <p className="section-copy">
+                Browse the complete reaction-core collection. Filter or sort
+                any column, open a row for structure details, or download the
+                current result set.
+              </p>
+            </div>
+          </div>
+
+          <div className="result-card">
+            {pdbs ? <TablePlot data={tableData} /> : null}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 };
 

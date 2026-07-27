@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { useGlobalAppContext } from "../../app/AppProvider";
+import { useState } from "react";
 import { siderItems } from "../../lib/contants";
 import { useNavigate } from "react-router-dom";
-import { Divider, Flex, Select, Spin } from "antd";
+import { Flex, Select, Spin } from "antd";
 import ContentSiderLayout from "../../components/layout/ContentSiderLayout";
 import { SearchOutlined } from "@ant-design/icons";
 import PieChart from "../../components/plots/PieChart";
@@ -15,8 +14,23 @@ const ClusterContent = () => {
   const [selectedKey, setSelectedKey] = useState(siderItems[0].key);
 
   const navigate = useNavigate();
+  const tableData =
+    clusterPdbs?.map((entry) => {
+      const name = entry.replace(".pdb", "");
+      const portion = name.split("_");
+      return {
+        pdbname: entry.split("_").slice(0, 5).join("_"),
+        pdbId: portion[0].toUpperCase(),
+        ligand: portion[1],
+        residuePosition: portion[2],
+        ecClass: portion[3],
+        organism: portion[4],
+        score: parseFloat(portion[5]).toFixed(2),
+      };
+    }) ?? [];
+
   return (
-    <>
+    <div className="cluster-page">
       {isLoading && (
         <Spin
           tip="Loading data..."
@@ -25,88 +39,96 @@ const ClusterContent = () => {
           fullscreen
         />
       )}
-      <h3>
-        Dataset of &#8805; {clusterRange}% with {pdbId}'s Reaction Core
-      </h3>
-      <Select
-        style={{
-          width: "100%",
-          marginBottom: "12px",
-        }}
-        placeholder={"Search for a protein in cluster..."}
-        showSearch
-        suffixIcon={<SearchOutlined />}
-        // filterOption={false}
-        onSearch={() => {
-          // console.log("Implement custom search filter function");
-        }}
-        onSelect={(item) => {
-          navigate("/pdb/" + item);
-        }}
-        // below are all for testing purposes
-        optionFilterProp="value"
-        // onClick={() => {console.log("click")}}
-
-        options={
-          clusterPdbs
-            ? clusterPdbs.map((e) => ({
-                value: e.split("_")[0].toUpperCase(),
-                label: (
-                  <Flex key={e} gap={6} align="center">
-                    <span>{e.split("_")[0].toUpperCase()}</span>
-
-                    <span style={{ color: "gray", fontSize: "12px" }}>{e}</span>
-                  </Flex>
-                ),
-              }))
-            : []
-        }
-      />
-
-      <ContentSiderLayout
-        defaultSelectedKeys={selectedKey}
-        items={siderItems}
-        onClick={(menuObject) => setSelectedKey(menuObject.key)}
-      >
-        <Flex
-          style={{ height: "100%" }}
-          vertical={true}
-          justify="center"
-          align="center"
-          gap={12}
-        >
-          <div style={{ width: "60%", aspectRatio: "1/1" }}>
-            {clusterPdbs && selectedKey && (
-              <PieChart
-                data={getPieChartData(selectedKey, clusterPdbs)}
-                title={nameMapping[selectedKey]}
-              />
-            )}
+      <div className="cluster-grid">
+        <section>
+          <div className="section-head">
+            <span className="section-badge">FILTER</span>
+            <div>
+              <h2>{clusterRange}% similarity cluster</h2>
+              <p className="section-copy">
+                Reaction-core matches with at least {clusterRange}% similarity
+                to {pdbId.toUpperCase()}.
+              </p>
+            </div>
           </div>
-        </Flex>
-      </ContentSiderLayout>
 
-      <Divider />
-      {clusterPdbs && (
-        <div style={{ width: "100%" }}>
-          <ClusterTablePlot
-            data={clusterPdbs.map((e) => {
-              const name = e.replace(".pdb", "");
-              const portion = name.split("_");
-              return {
-                pdbname: e.split("_").slice(0,5).join("_"),
-                pdbId: portion[0].toUpperCase(),
-                ligand: portion[1],
-                residuePosition: portion[2],
-                ecClass: portion[3],
-                organism: portion[4],
-                score: parseFloat(portion[5]).toFixed(2),
-              };
-            })}
-          />
-        </div>
-      )}
-    </>
+          <div className="panel-card">
+            <div className="panel-heading">
+              <div>
+                <h3>Cluster search</h3>
+                <p>Open another protein from this similarity result.</p>
+              </div>
+              <span className="blue-dot" aria-hidden="true" />
+            </div>
+            <Select
+              className="rc-search-select"
+              placeholder="Search for a protein in this cluster"
+              showSearch
+              suffixIcon={<SearchOutlined />}
+              onSelect={(item) => navigate("/pdb/" + item)}
+              optionFilterProp="value"
+              options={
+                clusterPdbs?.map((entry) => ({
+                  value: entry.split("_")[0].toUpperCase(),
+                  label: (
+                    <Flex key={entry} gap={6} align="center">
+                      <strong>{entry.split("_")[0].toUpperCase()}</strong>
+                      <span style={{ color: "gray", fontSize: "12px" }}>
+                        {entry}
+                      </span>
+                    </Flex>
+                  ),
+                })) ?? []
+              }
+            />
+          </div>
+
+          <div className="panel-card">
+            <div className="panel-heading">
+              <div>
+                <h3>Cluster distribution</h3>
+                <p>
+                  Compare {clusterPdbs?.length.toLocaleString() ?? "—"} matched
+                  structures by annotation.
+                </p>
+              </div>
+              <span className="blue-dot" aria-hidden="true" />
+            </div>
+            <ContentSiderLayout
+              defaultSelectedKeys={selectedKey}
+              items={siderItems}
+              onClick={(menuObject) => setSelectedKey(menuObject.key)}
+            >
+              <div className="chart-frame">
+                {clusterPdbs && selectedKey ? (
+                  <PieChart
+                    data={getPieChartData(selectedKey, clusterPdbs)}
+                    title={nameMapping[selectedKey]}
+                  />
+                ) : null}
+              </div>
+            </ContentSiderLayout>
+          </div>
+        </section>
+
+        <section>
+          <div className="section-head">
+            <span className="section-badge">DATA</span>
+            <div>
+              <h2>Similarity results</h2>
+              <p className="section-copy">
+                Sort and filter reaction-core matches, inspect their similarity
+                scores, or download the current result set.
+              </p>
+            </div>
+          </div>
+
+          <div className="result-card">
+            {clusterPdbs ? <ClusterTablePlot data={tableData} /> : null}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 };
 
