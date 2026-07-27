@@ -1,7 +1,7 @@
 export async function fetchDownloadData(data) {
   await fetch(
     // "https://pixf-services.onrender.com/api/v1/rc-hydrolase/download",
-    "https://agrivax.studio.com/api/v1/rc-hydrolase/download",
+    "https://agrivax.studio/api/v1/rc-hydrolase/download",
     {
       method: "POST",
       headers: {
