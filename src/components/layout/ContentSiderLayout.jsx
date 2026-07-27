@@ -1,7 +1,5 @@
-import { Layout, Menu } from "antd";
-import React from "react";
-
-const { Content, Sider } = Layout;
+/* eslint-disable react/prop-types */
+import { useState } from "react";
 
 const ContentSiderLayout = ({
   items,
@@ -9,36 +7,37 @@ const ContentSiderLayout = ({
   children,
   onClick,
 }) => {
+  const [selectedKey, setSelectedKey] = useState(defaultSelectedKeys);
+
+  const selectItem = (key) => {
+    setSelectedKey(key);
+    onClick?.({ key });
+  };
+
   return (
-    <Layout
-      style={{
-        // position: "relative",
-        // minHeight: "100%",
-      }}
-    >
-      {items && (
-        <Sider width={200}
-        style={{
-          borderRight: "1px solid rgb(0,0,0,0.3)"
-        }}
-        >
-          <Menu
-            mode="inline"
-            defaultSelectedKeys={[defaultSelectedKeys]}
-            // defaultOpenKeys={["sub1"]} // <-- this is for menu with dropdown
-            items={items}
-            onClick={onClick}
-          />
-        </Sider>
-      )}
-      <Content
-        style={{
-          padding: "0 24px",
-        }}
-      >
-        {children}
-      </Content>
-    </Layout>
+    <div className="distribution-panel">
+      {items ? (
+        <div className="distribution-tabs" role="tablist">
+          {items.map((item) => (
+            <button
+              aria-selected={selectedKey === item.key}
+              className={
+                selectedKey === item.key
+                  ? "distribution-tab active"
+                  : "distribution-tab"
+              }
+              key={item.key}
+              onClick={() => selectItem(item.key)}
+              role="tab"
+              type="button"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <div className="distribution-chart">{children}</div>
+    </div>
   );
 };
 

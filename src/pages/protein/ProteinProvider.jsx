@@ -1,10 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { customMouseEvent, getPdbIdInfo } from "./utils";
-
-import { parseCif } from "crystcif-parse";
+/* eslint-disable react/prop-types */
+import { createContext, useContext, useEffect, useState } from "react";
+import { customMouseEvent } from "./utils";
 
 import { useGlobalAppContext } from "../../app/AppProvider";
 import { getPdbFileByPdbId } from "../../utils/utils";
+import { apiUrl } from "../../lib/api";
 
 const proteinContext = createContext(null);
 
@@ -33,20 +33,9 @@ const ProteinProvider = ({ children, pdbId }) => {
 
         Promise.all([
           fetch(`https://files.rcsb.org/view/${pdbId}.pdb`),
-          fetch(
-            // `https://pixf-services.onrender.com/api/v1/rc-hydrolase/cif/${pdbId}`
-            `https://agrivax.studio/api/v1/rc-hydrolase/cif/${pdbId}`,
-          ),
-          fetch(
-            // "https://pixf-services.onrender.com/api/v1/rc-hydrolase/pdbs/" +
-            "https://agrivax.studio/api/v1/rc-hydrolase/pdbs/" + name + ".pdb",
-          ),
-          fetch(
-            // "https://pixf-services.onrender.com/api/v1/rc-hydrolase/sequence/" +
-            "https://agrivax.studio/api/v1/rc-hydrolase/sequence/" +
-              name +
-              ".pdb",
-          ),
+          fetch(apiUrl(`/api/v1/rc-hydrolase/cif/${pdbId}`)),
+          fetch(apiUrl(`/api/v1/rc-hydrolase/pdbs/${name}.pdb`)),
+          fetch(apiUrl(`/api/v1/rc-hydrolase/sequence/${name}.pdb`)),
         ]).then((values) => {
           Promise.all([
             values[0].text(),
@@ -68,7 +57,7 @@ const ProteinProvider = ({ children, pdbId }) => {
     if (pdbs) {
       fetchPdbId();
     }
-  }, [pdbs]);
+  }, [pdbs, pdbId]);
 
   const value = {
     pdbId,

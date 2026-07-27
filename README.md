@@ -1,8 +1,39 @@
-# React + Vite
+# RC-Hydrolase
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend for the RC-Hydrolase reaction-core database.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm ci
+npm run dev
+```
+
+The frontend uses `https://agrivax.studio` as its default API base. Override it
+for local backend development:
+
+```bash
+VITE_RC_HYDROLASE_API_BASE=http://127.0.0.1:5010 npm run dev
+```
+
+## CI/CD
+
+GitHub Actions runs a clean production build for frontend pull requests and
+pushes to `main`.
+
+Production deployment uses Wrangler to upload `dist/` to the existing
+Cloudflare Pages project:
+
+- Project: `rc-hydrolase`
+- Production branch: `main`
+- Custom domain: `https://rc-hydrolase.structf.studio`
+- Pages domain: `https://rc-hydrolase.pages.dev`
+
+The deployment workflow expects these GitHub Actions repository secrets:
+
+- `CLOUDFLARE_ACCOUNT_ID`
+- `CLOUDFLARE_API_TOKEN`
+
+The API token needs `Account > Cloudflare Pages > Edit` permission. When either
+secret is missing, CI still builds the application and the deployment step is
+skipped with a notice.

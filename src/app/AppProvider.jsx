@@ -1,16 +1,11 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+/* eslint-disable react/prop-types */
+import { createContext, useContext, useEffect, useState } from "react";
 
 import { getPdbs } from "./utils";
+import { apiUrl } from "../lib/api";
 
 const globalAppContext = createContext(null);
 
-const wait = (delay) => {
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve();
-    }, delay);
-  });
-};
 const AppProvider = ({ children }) => {
   const [data, setData] = useState(null);
   const [pdbs, setPdbs] = useState(null);
@@ -18,22 +13,23 @@ const AppProvider = ({ children }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      // const rcData = await fetch("https://pixf-services.onrender.com/api/v1/rc-hydrolase/pairs")
-      const rcData = await fetch(
-        "https://agrivax.studio/api/v1/rc-hydrolase/pairs",
-      )
-        .then((res) => {
-          if (res.status >= 300) {
-            return null;
-          }
-          return res.json();
-        })
-        .catch((err) => null);
+      try {
+        const response = await fetch(apiUrl("/api/v1/rc-hydrolase/pairs"));
+        if (!response.ok) {
+          throw new Error(`RC-Hydrolase API returned ${response.status}`);
+        }
 
-      setData(rcData.data);
-      setPdbs(getPdbs(rcData.data));
-
-      setIsLoading(false);
+        const rcData = await response.json();
+        const pairs = Array.isArray(rcData.data) ? rcData.data : [];
+        setData(pairs);
+        setPdbs(getPdbs(pairs));
+      } catch (error) {
+        console.error("Unable to load RC-Hydrolase data:", error);
+        setData([]);
+        setPdbs([]);
+      } finally {
+        setIsLoading(false);
+      }
     };
     fetchData();
   }, []);

@@ -25,7 +25,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         theme={{
           token: {
             fontSize: 16,
-            fontFamily: "Arial"
+            fontFamily:
+              '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif',
+            colorPrimary: "#273cf5",
+            borderRadius: 10,
           },
 
           components: {
@@ -35,9 +38,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               headerBg: "white",
               footerBg: "#fafafa"
             },
-            Menu: {
-            //   itemBg: '#fafafa', // colorBgBase -3% lightness
-            // subItemBg: '#121A21' // colorBgBase -6% lightness
+            Table: {
+              headerBg: "#fafafa",
+              rowHoverBg: "#f8f9ff",
             },
           },
         }}

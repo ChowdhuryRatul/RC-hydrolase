@@ -1,60 +1,17 @@
-import React, { useEffect, useRef } from "react";
+/* eslint-disable react/prop-types */
+import { useEffect, useRef } from "react";
 
 // chart js package
 import Chart from "chart.js/auto";
 
-const PieChart = ({ data, title }) => {
-  const canvasRef = useRef();
+const generateChart = (canvas, chartData, title) => {
+  const previousChart = Chart.getChart(canvas);
+  if (previousChart) previousChart.destroy();
 
-  useEffect(() => {
-    const buildChart = async () => {
-      try {
-        // below uses default data if data is not given
-        const chartData = data
-          ? data
-          : {
-              labels: ["Red", "Blue", "Yellow"],
-              datasets: [
-                {
-                  label: "My First Dataset",
-                  data: [300, 50, 100],
-                  backgroundColor: [
-                    "rgb(255, 99, 132)",
-                    "rgb(54, 162, 235)",
-                    "rgb(255, 205, 86)",
-                  ],
-                  hoverOffset: 4,
-                },
-              ],
-            };
-        generateChart(chartData);
-        // await setChart(newChart);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-    buildChart();
-
-    return () => {
-      if (canvasRef.current) {
-        const canvas = canvasRef.current;
-        let prevChart = Chart.getChart(canvas);
-        if (prevChart) prevChart.destroy();
-      }
-    };
-  }, [data]);
-
-  const generateChart = (chartData) => {
-    if (!canvasRef.current) return;
-
-    const canvas = canvasRef.current;
-
-    // destroy previous chart information
-    let prevChart = Chart.getChart(canvas);
-    if (prevChart) prevChart.destroy();
-
-    // below set up piechart options and plugins
-    const options = {
+  new Chart(canvas, {
+    type: "doughnut",
+    data: chartData,
+    options: {
       plugins: {
         legend: {
           display: false,
@@ -62,25 +19,51 @@ const PieChart = ({ data, title }) => {
         },
         title: {
           display: true,
-          text: title + " type distrubution",
+          text: title + " distribution",
+          color: "#444444",
           font: {
-            size: 26
-          }
-        }
+            family:
+              '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif',
+            size: 18,
+            weight: "600",
+          },
+        },
       },
+      maintainAspectRatio: true,
+    },
+    plugins: {},
+  });
+};
+
+const PieChart = ({ data, title }) => {
+  const canvasRef = useRef();
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return undefined;
+
+    const chartData = data ?? {
+      labels: ["Red", "Blue", "Yellow"],
+      datasets: [
+        {
+          label: "My First Dataset",
+          data: [300, 50, 100],
+          backgroundColor: [
+            "rgb(255, 99, 132)",
+            "rgb(54, 162, 235)",
+            "rgb(255, 205, 86)",
+          ],
+          hoverOffset: 4,
+        },
+      ],
     };
 
-    const plugins = {};
-
-    const config = {
-      type: "doughnut",
-      data: chartData,
-      options: options,
-      plugins: plugins,
+    generateChart(canvas, chartData, title);
+    return () => {
+      const chart = Chart.getChart(canvas);
+      if (chart) chart.destroy();
     };
-
-    new Chart(canvas, config);
-  };
+  }, [data, title]);
 
   return <canvas ref={canvasRef}></canvas>;
 };

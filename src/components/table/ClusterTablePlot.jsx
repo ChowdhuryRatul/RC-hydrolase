@@ -1,5 +1,6 @@
-import React, { useRef, useState } from "react";
-import { Button, Flex, Input, Space, Table, Tooltip } from "antd";
+/* eslint-disable react/prop-types */
+import { useRef, useState } from "react";
+import { Button, Input, Space, Table } from "antd";
 import { useNavigate } from "react-router-dom";
 
 import "./styles.css";
@@ -187,41 +188,40 @@ const ClusterTablePlot = ({ data }) => {
   ];
 
   return (
-    <div style={{ width: "100%" }}>
-      <Flex justify="space-between" align="center">
-        <p>Total data: {numberData}</p>
-        <Flex gap={12}>
-          <Button style={{ marginBottom: "12px" }} onClick={() => clearAll()}>
+    <div>
+      <div className="table-toolbar">
+        <p className="table-count">
+          {numberData.toLocaleString()} similarity matches
+        </p>
+        <div className="table-actions">
+          <Button className="rc-button" onClick={() => clearAll()}>
             Clear
           </Button>
 
           <Button
+            className="rc-button rc-button-primary"
             loading={isButtonDownload}
             disabled={isButtonDownload}
-            style={{ marginBottom: "12px" }}
             onClick={handleDownload}
           >
             {isButtonDownload ? "Downloading..." : "Download data"}
           </Button>
-        </Flex>
-      </Flex>
+        </div>
+      </div>
       <Table
-        onRow={(record, rowIndex) => {
-          return {
-            onClick: (event) => {
-              navigate("/pdb/" + record.pdbId);
-            }, // click row
-            onDoubleClick: (event) => {}, // double click row
-            onContextMenu: (event) => {}, // right button click row
-            onMouseEnter: (event) => {}, // mouse enter row
-            onMouseLeave: (event) => {}, // mouse leave row
-          };
-        }}
+        className="rc-table"
+        onRow={(record) => ({
+          onClick: () => navigate("/pdb/" + record.pdbId),
+        })}
         rowKey={"pdbname"}
         columns={columns}
-        pagination={{ position: ["bottomRight"] }}
+        pagination={{
+          position: ["bottomRight"],
+          showSizeChanger: false,
+        }}
         dataSource={data ? data : []}
         onChange={handleChange}
+        scroll={{ x: 800 }}
         showSorterTooltip={{
           target: "sorter-icon",
         }}

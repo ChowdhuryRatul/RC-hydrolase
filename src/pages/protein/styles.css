@@ -1,3 +1,7 @@
 .protein-viewer {
-    position: relative !important;
+  position: relative !important;
+}
+
+.protein-viewer canvas {
+  border-radius: inherit;
 }
