@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { CloseOutlined, HomeOutlined } from "@ant-design/icons";
 import { Link, NavLink, Outlet } from "react-router-dom";
-import RCHydrolaseLogo from "../../assets/RCHydrolase_logo.png";
+import ActiveShellLogo from "../../assets/ActiveShell_logo.png";
 
 import "./styles.css";
 
@@ -17,7 +17,7 @@ const RootLayout = () => {
       <header className="rc-header">
         <div className="rc-brand">
           <Link className="rc-brand-home" to="/">
-            <img src={RCHydrolaseLogo} alt="" />
+            <img src={ActiveShellLogo} alt="" />
             <h1>ActiveShell</h1>
           </Link>
           <span>Hydrolase active-shell database within AgriVax.studio</span>
