@@ -26,8 +26,12 @@ Cloudflare Pages project:
 
 - Project: `rc-hydrolase`
 - Production branch: `main`
-- Custom domain: `https://rc-hydrolase.structf.studio`
+- Custom domain: `https://activeshell.structf.studio`
 - Pages domain: `https://rc-hydrolase.pages.dev`
+
+The Cloudflare Pages project keeps its original internal identifier,
+`rc-hydrolase`, so existing deployments and GitHub Actions secrets continue to
+work. ActiveShell is the public product name and hostname.
 
 The deployment workflow expects these GitHub Actions repository secrets:
 

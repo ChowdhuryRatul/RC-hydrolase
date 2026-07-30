@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: rc-hydrolase-frontend-production
+  group: activeshell-frontend-production
   cancel-in-progress: false
 
 permissions:
