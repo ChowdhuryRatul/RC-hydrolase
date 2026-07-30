@@ -16,7 +16,7 @@ export async function fetchDownloadData(data) {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "RC-Hydrolase_data.zip";
+      a.download = "ActiveShell_data.zip";
       document.body.appendChild(a);
       a.click();
       a.remove();
