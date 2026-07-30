@@ -139,14 +139,14 @@ const ProteinContent = () => {
               <div className="viewer-heading">
                 <div>
                   <h3>Complete structure</h3>
-                  <p>Reaction-core residues are highlighted in yellow.</p>
+                  <p>Reaction-core residues are highlighted in gold.</p>
                 </div>
                 <span className="blue-dot" aria-hidden="true" />
               </div>
               <Protein3DMol
                 className="protein-viewer viewer-canvas"
                 pdbIdStructure={pdbIdStructure}
-                viewStyle={[{}, { cartoon: { color: "#C8102E" } }]}
+                viewStyle={[{}, { cartoon: { color: "#219EBC" } }]}
                 surfaceStyle={null}
                 partialViewStyle={
                   reactivePdb
@@ -161,7 +161,7 @@ const ProteinContent = () => {
                             ),
                           ],
                         },
-                        { cartoon: { color: "yellow" } },
+                        { cartoon: { color: "#FFB703" } },
                       ]
                     : null
                 }
@@ -179,12 +179,12 @@ const ProteinContent = () => {
               <Protein3DMol
                 className="protein-viewer viewer-canvas"
                 pdbIdStructure={reactivePdb}
-                viewStyle={[{}, { stick: { radius: 0.2, color: "#F1BE48" } }]}
+                viewStyle={[{}, { stick: { radius: 0.2, color: "#FFB703" } }]}
                 surfaceStyle={[
                   ThreeDmol.SurfaceType.MS,
                   {
                     opacity: 1,
-                    color: "#F1BE48",
+                    color: "#FFB703",
                   },
                 ]}
               />

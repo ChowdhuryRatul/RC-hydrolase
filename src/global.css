@@ -126,6 +126,13 @@ a {
   text-decoration: none;
 }
 
+.rc-pill {
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .rc-pill:hover,
 .rc-nav-dropdown summary:hover {
   border-color: rgba(39, 60, 245, 0.35);
@@ -180,11 +187,37 @@ a {
   line-height: 1.45;
 }
 
-.rc-nav-panel strong {
-  display: block;
+.rc-nav-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin-bottom: 8px;
+}
+
+.rc-nav-panel strong {
   color: #222222;
   font-size: 15px;
+}
+
+.rc-guide-close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: #555555;
+  cursor: pointer;
+}
+
+.rc-guide-close:hover {
+  border-color: var(--blue);
+  color: var(--blue);
 }
 
 .rc-nav-panel ol {
@@ -609,8 +642,8 @@ a {
 
 .sequence-core {
   border-radius: 4px;
-  background: #fff3a8;
-  color: #4d4100;
+  background: #ffb703;
+  color: #332500;
   font-weight: 900;
 }
 
@@ -711,6 +744,15 @@ a {
 
   .rc-brand span {
     margin: 0;
+  }
+
+  .rc-brand-home img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .rc-guide-close {
+    display: none;
   }
 
   .rc-pill,

@@ -1,13 +1,23 @@
+import { useRef } from "react";
+import { CloseOutlined, HomeOutlined } from "@ant-design/icons";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import RCHydrolaseLogo from "../../assets/RCHydrolase_logo.png";
 
 import "./styles.css";
 
 const RootLayout = () => {
+  const guideRef = useRef(null);
+
+  const closeGuide = () => {
+    guideRef.current?.removeAttribute("open");
+  };
+
   return (
     <div className="rc-app-shell">
       <header className="rc-header">
         <div className="rc-brand">
           <Link className="rc-brand-home" to="/">
+            <img src={RCHydrolaseLogo} alt="" />
             <h1>RC-Hydrolase</h1>
           </Link>
           <span>Hydrolase reaction-core database within AgriVax.studio</span>
@@ -20,14 +30,26 @@ const RootLayout = () => {
             }
             end
             to="/"
+            aria-label="Home"
+            title="Home"
           >
-            Database
+            <HomeOutlined aria-hidden="true" />
           </NavLink>
 
-          <details className="rc-nav-dropdown">
+          <details className="rc-nav-dropdown" ref={guideRef}>
             <summary>Guide</summary>
             <div className="rc-nav-panel">
-              <strong>Use RC-Hydrolase</strong>
+              <div className="rc-nav-panel-heading">
+                <strong>Use RC-Hydrolase</strong>
+                <button
+                  aria-label="Close guide"
+                  className="rc-guide-close"
+                  onClick={closeGuide}
+                  type="button"
+                >
+                  <CloseOutlined aria-hidden="true" />
+                </button>
+              </div>
               <ol>
                 <li>Search for a PDB entry or browse the complete database.</li>
                 <li>
@@ -42,6 +64,15 @@ const RootLayout = () => {
               <p>Click any table row to open its structure record.</p>
             </div>
           </details>
+
+          <a
+            className="rc-link"
+            href="https://www.biorxiv.org/content/10.1101/2025.01.09.632218"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Paper
+          </a>
 
           <a
             className="rc-link"
