@@ -46,7 +46,7 @@ const ClusterContent = () => {
             <div>
               <h2>{clusterRange}% similarity cluster</h2>
               <p className="section-copy">
-                Reaction-core matches with at least {clusterRange}% similarity
+                Active-shell matches with at least {clusterRange}% similarity
                 to {pdbId.toUpperCase()}.
               </p>
             </div>
@@ -117,7 +117,7 @@ const ClusterContent = () => {
             <div>
               <h2>Similarity results</h2>
               <p className="section-copy">
-                Sort and filter reaction-core matches, inspect their similarity
+                Sort and filter active-shell matches, inspect their similarity
                 scores, or download the current result set.
               </p>
             </div>

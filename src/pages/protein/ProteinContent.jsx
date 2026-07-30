@@ -47,9 +47,9 @@ const ProteinContent = () => {
           <div className="section-head">
             <span className="section-badge">RECORD</span>
             <div>
-              <h2>Reaction-core structure</h2>
+              <h2>Active-shell structure</h2>
               <p className="section-copy">
-                Inspect the source structure, annotated reaction core,
+                Inspect the source structure, annotated active shell,
                 sequence, and direct similarity neighborhoods.
               </p>
             </div>
@@ -95,7 +95,7 @@ const ProteinContent = () => {
 
           <section className="cluster-actions-card">
             <div>
-              <h3>Reaction-core similarity</h3>
+              <h3>Active-shell similarity</h3>
               <p>Open direct matches at a minimum similarity threshold.</p>
             </div>
             <div className="cluster-buttons">
@@ -113,7 +113,7 @@ const ProteinContent = () => {
 
           <section className="sequence-card">
             <div className="sequence-label">
-              Protein sequence · highlighted residues form the reaction core
+              Protein sequence · highlighted residues form the active shell
             </div>
             <div className="sequence-content">
               {sequence
@@ -139,7 +139,7 @@ const ProteinContent = () => {
               <div className="viewer-heading">
                 <div>
                   <h3>Complete structure</h3>
-                  <p>Reaction-core residues are highlighted in gold.</p>
+                  <p>Active-shell residues are highlighted in gold.</p>
                 </div>
                 <span className="blue-dot" aria-hidden="true" />
               </div>
@@ -171,7 +171,7 @@ const ProteinContent = () => {
             <article className="panel-card viewer-card">
               <div className="viewer-heading">
                 <div>
-                  <h3>Reaction core</h3>
+                  <h3>Active shell</h3>
                   <p>Isolated catalytic environment and surface.</p>
                 </div>
                 <span className="blue-dot" aria-hidden="true" />

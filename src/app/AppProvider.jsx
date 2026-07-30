@@ -16,7 +16,7 @@ const AppProvider = ({ children }) => {
       try {
         const response = await fetch(apiUrl("/api/v1/rc-hydrolase/pairs"));
         if (!response.ok) {
-          throw new Error(`RC-Hydrolase API returned ${response.status}`);
+          throw new Error(`ActiveShell API returned ${response.status}`);
         }
 
         const rcData = await response.json();
@@ -24,7 +24,7 @@ const AppProvider = ({ children }) => {
         setData(pairs);
         setPdbs(getPdbs(pairs));
       } catch (error) {
-        console.error("Unable to load RC-Hydrolase data:", error);
+        console.error("Unable to load ActiveShell data:", error);
         setData([]);
         setPdbs([]);
       } finally {

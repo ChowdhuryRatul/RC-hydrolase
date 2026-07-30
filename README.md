@@ -1,6 +1,6 @@
-# RC-Hydrolase
+# ActiveShell
 
-Frontend for the RC-Hydrolase reaction-core database.
+Frontend for the ActiveShell hydrolase active-shell database.
 
 ## Local development
 

@@ -18,12 +18,12 @@ const RootLayout = () => {
         <div className="rc-brand">
           <Link className="rc-brand-home" to="/">
             <img src={RCHydrolaseLogo} alt="" />
-            <h1>RC-Hydrolase</h1>
+            <h1>ActiveShell</h1>
           </Link>
-          <span>Hydrolase reaction-core database within AgriVax.studio</span>
+          <span>Hydrolase active-shell database within AgriVax.studio</span>
         </div>
 
-        <nav aria-label="RC-Hydrolase navigation">
+        <nav aria-label="ActiveShell navigation">
           <NavLink
             className={({ isActive }) =>
               isActive ? "rc-pill active" : "rc-pill"
@@ -40,7 +40,7 @@ const RootLayout = () => {
             <summary>Guide</summary>
             <div className="rc-nav-panel">
               <div className="rc-nav-panel-heading">
-                <strong>Use RC-Hydrolase</strong>
+                <strong>Use ActiveShell</strong>
                 <button
                   aria-label="Close guide"
                   className="rc-guide-close"
@@ -54,10 +54,10 @@ const RootLayout = () => {
                 <li>Search for a PDB entry or browse the complete database.</li>
                 <li>
                   Open a record to inspect the full structure, highlighted
-                  reaction core, sequence, and metadata.
+                  active shell, sequence, and metadata.
                 </li>
                 <li>
-                  Explore reaction-core matches at 60%, 70%, 80%, or 90%
+                  Explore active-shell matches at 60%, 70%, 80%, or 90%
                   similarity and download the filtered data.
                 </li>
               </ol>
@@ -83,7 +83,7 @@ const RootLayout = () => {
             ChowdhuryLab
           </a>
 
-          <span className="rc-update-chip">Updated Oct 31, 2024</span>
+          <span className="rc-update-chip">Updated Jul, 2026</span>
         </nav>
       </header>
 
@@ -92,7 +92,7 @@ const RootLayout = () => {
       </main>
 
       <footer className="rc-footer">
-        RC-Hydrolase ©{new Date().getFullYear()} Created and developed by{" "}
+        ActiveShell ©{new Date().getFullYear()} Created and developed by{" "}
         <a
           href="https://chowdhurylab.github.io/"
           target="_blank"

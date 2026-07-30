@@ -48,11 +48,11 @@ const DatabaseContent = () => {
           <div className="section-head">
             <span className="section-badge">SEARCH</span>
             <div>
-              <h2>Find reaction-core records</h2>
+              <h2>Find active-shell records</h2>
               <p className="section-copy">
                 Search curated hydrolase structures by PDB ID, then inspect the
-                complete protein, highlighted reaction-core residues, and
-                similarity clusters.
+                complete protein, highlighted active-shell, and similarity
+                clusters.
               </p>
             </div>
           </div>
@@ -61,7 +61,7 @@ const DatabaseContent = () => {
             <div className="panel-heading">
               <div>
                 <h3>PDB search</h3>
-                <p>Prefix search across RC-Hydrolase structure IDs.</p>
+                <p>Prefix search across ActiveShell structure IDs.</p>
               </div>
               <span className="blue-dot" aria-hidden="true" />
             </div>
@@ -120,11 +120,11 @@ const DatabaseContent = () => {
           <div className="section-head">
             <span className="section-badge">DATA</span>
             <div>
-              <h2>RC-Hydrolase database</h2>
+              <h2>Active-Shell 2026 (updated Jul, 2026)</h2>
               <p className="section-copy">
-                Browse the complete reaction-core collection. Filter or sort
-                any column, open a row for structure details, or download the
-                current result set.
+                Browse the active-shell collection. Filter or sort any column,
+                open a row for structure details, or download the current
+                result set.
               </p>
             </div>
           </div>
