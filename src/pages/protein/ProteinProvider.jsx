@@ -21,7 +21,7 @@ const ProteinProvider = ({ children, pdbId }) => {
   useEffect(() => {
     customMouseEvent(); // <-- remove 3dMol zoom functionality
     const fetchPdbId = async () => {
-      // get information from RC-Hydrolase
+      // get information from ActiveShell
       const name = getPdbFileByPdbId(pdbs, pdbId);
       if (name) {
         const portion = name.split("_");
