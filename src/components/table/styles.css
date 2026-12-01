@@ -1,3 +1,27 @@
 .rc-table .ant-table-row:hover {
   cursor: pointer !important;
 }
+
+/* Tables whose rows are not links (the PDB ID cell holds the link). */
+.rc-table-static .ant-table-row:hover {
+  cursor: default !important;
+}
+
+.pdb-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--blue);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pdb-link .anticon {
+  font-size: 11px;
+}
+
+.pdb-link:hover,
+.pdb-link:focus-visible {
+  color: #152be8;
+  text-decoration: underline;
+}

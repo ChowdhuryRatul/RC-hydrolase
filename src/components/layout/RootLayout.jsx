@@ -61,7 +61,10 @@ const RootLayout = () => {
                   similarity and download the filtered data.
                 </li>
               </ol>
-              <p>Click any table row to open its structure record.</p>
+              <p>
+                In the database table, click a PDB ID to view its 3D structure
+                at RCSB PDB.
+              </p>
             </div>
           </details>
 
@@ -83,7 +86,7 @@ const RootLayout = () => {
             ChowdhuryLab
           </a>
 
-          <span className="rc-update-chip">Updated Jul, 2026</span>
+          <span className="rc-update-chip">Updated Dec, 2026</span>
         </nav>
       </header>
 

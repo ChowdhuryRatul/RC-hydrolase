@@ -16,6 +16,30 @@ for local backend development:
 VITE_RC_HYDROLASE_API_BASE=http://127.0.0.1:5010 npm run dev
 ```
 
+## Main-page data table
+
+The main-page table is loaded from
+`public/data/Hydrolase_Supplementary_Data_1.csv` (one row per PDB entry). To
+update it, replace that file, keeping the same column names, and deploy. The PDB
+ID column links to the RCSB PDB 3D viewer (`https://www.rcsb.org/3d-view/<ID>`),
+and **Download data** exports the currently filtered and sorted rows as CSV.
+
+The PDB search box and the database distribution chart still use the ActiveShell
+API (`/api/v1/rc-hydrolase/pairs`).
+
+## Backups
+
+The version deployed before the December 2026 table update is tagged
+`backup/activeshell-2026-07`. Its build reproduces the deployed bundle exactly.
+To restore it, roll back to that deployment in the Cloudflare Pages dashboard
+(project `rc-hydrolase`, Deployments), or redeploy the tag:
+
+```bash
+git checkout backup/activeshell-2026-07
+npm ci && npm run build
+npx wrangler pages deploy dist --project-name rc-hydrolase --branch main
+```
+
 ## CI/CD
 
 GitHub Actions runs a clean production build for frontend pull requests and
