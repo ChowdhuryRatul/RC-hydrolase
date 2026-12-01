@@ -10,28 +10,13 @@ import { SearchOutlined } from "@ant-design/icons";
 import { useGlobalAppContext } from "../../app/AppProvider";
 import { getPieChartData, nameMapping } from "../../components/plots/utils";
 import { siderItems } from "../../lib/contants";
-import TablePlot from "../../components/table/TablePlot";
-
-
+import SupplementaryDataTable from "../../components/table/SupplementaryDataTable";
 
 const DatabaseContent = () => {
   const { pdbs, isLoading } = useGlobalAppContext();
   const [selectedKey, setSelectedKey] = useState(siderItems[0].key);
 
   const navigate = useNavigate();
-  const tableData =
-    pdbs?.map((entry) => {
-      const name = entry.replace(".pdb", "");
-      const portion = name.split("_");
-      return {
-        pdbname: entry,
-        pdbId: portion[0].toUpperCase(),
-        ligand: portion[1],
-        residuePosition: portion[2],
-        ecClass: portion[3],
-        organism: portion[4],
-      };
-    }) ?? [];
 
   return (
     <div className="database-page">
@@ -120,17 +105,17 @@ const DatabaseContent = () => {
           <div className="section-head">
             <span className="section-badge">DATA</span>
             <div>
-              <h2>Active-Shell 2026 (updated Jul, 2026)</h2>
+              <h2>Active-Shell 2026 (updated Dec, 2026)</h2>
               <p className="section-copy">
-                Browse the active-shell collection. Filter or sort any column,
-                open a row for structure details, or download the current
-                result set.
+                Browse the hydrolase structure collection. Filter or sort any
+                column, click a PDB ID to view its 3D structure at RCSB PDB, or
+                download the current result set as CSV.
               </p>
             </div>
           </div>
 
           <div className="result-card">
-            {pdbs ? <TablePlot data={tableData} /> : null}
+            <SupplementaryDataTable />
           </div>
         </section>
       </div>
