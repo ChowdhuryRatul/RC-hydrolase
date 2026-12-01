@@ -20,7 +20,7 @@ const RootLayout = () => {
             <img src={ActiveShellLogo} alt="" />
             <h1>ActiveShell</h1>
           </Link>
-          <span>Hydrolase active-shell database within AgriVax.studio</span>
+          <span>Hydrolase active-shell database within structf.studio</span>
         </div>
 
         <nav aria-label="ActiveShell navigation">
