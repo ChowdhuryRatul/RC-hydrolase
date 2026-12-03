@@ -5,6 +5,8 @@ import { Route, Routes } from "react-router-dom";
 import ClusterDataPage from "./pages/ClusterDataPage";
 import DatabasePage from "./pages/DatabasePage";
 import ProteinIdPage from "./pages/ProteinIdPage";
+import MonomerPage from "./pages/MonomerPage";
+import MonomerPocketPage from "./pages/MonomerPocketPage";
 
 // we also want to create a basic not found page for
 // and redirect it so unknown url.
@@ -29,6 +31,10 @@ const AppRouter = () => {
             <Route path=":clusterId" element={<ClusterDataPage />} />
           </Route>
         </Route>
+
+        {/* Monomer hydrolase active shells (5, 10 and 15 Å) */}
+        <Route path="/monomer" element={<MonomerPage />} />
+        <Route path="/monomer/:pdbId" element={<MonomerPocketPage />} />
 
         {/* Not Found Page*/}
         <Route path="*" element={<NotFoundPage />} />

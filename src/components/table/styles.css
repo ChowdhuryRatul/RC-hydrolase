@@ -16,6 +16,16 @@
   white-space: nowrap;
 }
 
+.ec-link {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.ec-link:hover,
+.ec-link:focus-visible {
+  text-decoration: underline;
+}
+
 .pdb-link .anticon {
   font-size: 11px;
 }

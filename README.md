@@ -25,7 +25,20 @@ ID column links to the RCSB PDB 3D viewer (`https://www.rcsb.org/3d-view/<ID>`),
 and **Download data** exports the currently filtered and sorted rows as CSV.
 
 The PDB search box and the database distribution chart still use the ActiveShell
-API (`/api/v1/rc-hydrolase/pairs`).
+API (`/api/v1/rc-hydrolase/pairs`). EC numbers link to the IUBMB Enzyme
+Nomenclature (`src/lib/ec.js`).
+
+## Monomer hydrolase active shells
+
+The `/monomer` tab lists the monomer active shells; each `/monomer/<PDB ID>` page shows
+the 5, 10 and 15 Å shells side by side (sticks with a 50% transparent surface) and the
+similarity pairs. Its data (several GB) is served from
+`https://activeshell-data.structf.studio`; format, updates and hosting are described in
+[docs/MONOMER_DATA.md](docs/MONOMER_DATA.md). For local development against a local copy:
+
+```bash
+VITE_ACTIVESHELL_DATA_BASE=http://127.0.0.1:8099 npm run dev
+```
 
 ## Backups
 

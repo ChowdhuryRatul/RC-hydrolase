@@ -50,35 +50,54 @@ export function parseSupplementaryCsv(text) {
   }));
 }
 
-export function useSupplementaryData() {
-  const [state, setState] = useState({ rows: null, error: null });
+let supplementaryPromise = null;
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(SUPPLEMENTARY_DATA_URL, { signal: controller.signal })
+// The table is loaded and parsed once per page load and shared by every page.
+function loadSupplementaryData() {
+  if (!supplementaryPromise) {
+    supplementaryPromise = fetch(SUPPLEMENTARY_DATA_URL)
       .then((response) => {
         if (!response.ok) {
           throw new Error(`Data file request returned ${response.status}`);
         }
         return response.text();
       })
-      .then((text) => setState({ rows: parseSupplementaryCsv(text), error: null }))
+      .then((text) => {
+        const rows = parseSupplementaryCsv(text);
+        return { rows, byId: new Map(rows.map((row) => [row.PDB_ID, row])) };
+      })
       .catch((error) => {
-        if (error.name === "AbortError") return;
-        console.error("Unable to load the ActiveShell data table:", error);
-        setState({ rows: [], error });
+        supplementaryPromise = null; // allow a retry on the next visit
+        throw error;
       });
-    return () => controller.abort();
+  }
+  return supplementaryPromise;
+}
+
+export function useSupplementaryData() {
+  const [state, setState] = useState({ rows: null, byId: null, error: null });
+
+  useEffect(() => {
+    let active = true;
+    loadSupplementaryData()
+      .then(({ rows, byId }) => active && setState({ rows, byId, error: null }))
+      .catch((error) => {
+        console.error("Unable to load the ActiveShell data table:", error);
+        if (active) setState({ rows: [], byId: new Map(), error });
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return state;
 }
 
-export function downloadRowsAsCsv(rows, filename) {
+export function downloadRowsAsCsv(rows, filename, fields = SUPPLEMENTARY_FIELDS) {
   const csv = Papa.unparse(
     {
-      fields: SUPPLEMENTARY_FIELDS,
-      data: rows.map((row) => SUPPLEMENTARY_FIELDS.map((field) => row[field])),
+      fields,
+      data: rows.map((row) => fields.map((field) => row[field] ?? "")),
     },
     { newline: "\n" }
   );

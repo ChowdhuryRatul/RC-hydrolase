@@ -1,0 +1,38 @@
+name: Data scripts CI
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/data-scripts-ci.yml"
+      - "scripts/**"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/data-scripts-ci.yml"
+      - "scripts/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test monomer data build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Run tests
+        run: python -m unittest discover -s scripts -v
+
+      - name: Check the publish script
+        run: bash -n scripts/publish_monomer_data.sh

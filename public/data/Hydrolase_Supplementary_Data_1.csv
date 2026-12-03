@@ -10576,6 +10576,8 @@ PDB_ID,EC_number,EC_confidence,SCOP_CATH_fold_class,SCOP_CATH_fold_type,Chain_co
 2ZZP,3.4.22,1.0,,,2,none,"77,281,283"
 2ZZR,3.2.1.180,0.9987,1 - Mainly Alpha,1.50.10 - Glycosyltransferase,1,self-contained,"114,174"
 2ZZU,3.4.21.21,1.0,2 - Mainly Beta;4 - Few Secondary Structures,2.10.25 - Laminin;4.10.740 - Coagulation Factor IX,3,none,"41,90,192"
+30IG,3.2.1.17,1.0,1 - Mainly Alpha,1.10.530 - Lysozyme,1,self-contained,"35,46,52,57,59"
+37CB,3.1.1.3,1.0,3 - Alpha Beta,3.40.50 - Rossmann fold,1,self-contained,"146,201,258"
 3A0F,3.2.1.151,1.0,2 - Mainly Beta,"2.130.10 - Methylamine Dehydrogenase, Chain H",1,none,
 3A1C,3.6.3,1.0,3 - Alpha Beta,"3.40.1110 - Calcium-transporting ATPase, cytoplasmic domain N;3.40.50 - Rossmann fold",2,none,38
 3A1D,3.6.3,1.0,3 - Alpha Beta,"3.40.1110 - Calcium-transporting ATPase, cytoplasmic domain N;3.40.50 - Rossmann fold",2,none,38
