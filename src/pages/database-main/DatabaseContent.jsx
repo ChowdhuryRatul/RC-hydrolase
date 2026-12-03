@@ -1,20 +1,14 @@
-import { useState } from "react";
-
 import { Flex, Select, Spin } from "antd";
 import { useNavigate } from "react-router-dom";
-import ContentSiderLayout from "../../components/layout/ContentSiderLayout";
-import PieChart from "../../components/plots/PieChart";
 
 import { SearchOutlined } from "@ant-design/icons";
 
 import { useGlobalAppContext } from "../../app/AppProvider";
-import { getPieChartData, nameMapping } from "../../components/plots/utils";
-import { siderItems } from "../../lib/contants";
+import SummaryDistribution from "../../components/plots/SummaryDistribution";
 import SupplementaryDataTable from "../../components/table/SupplementaryDataTable";
 
 const DatabaseContent = () => {
   const { pdbs, isLoading } = useGlobalAppContext();
-  const [selectedKey, setSelectedKey] = useState(siderItems[0].key);
 
   const navigate = useNavigate();
 
@@ -78,26 +72,13 @@ const DatabaseContent = () => {
               <div>
                 <h3>Database distribution</h3>
                 <p>
-                  Explore {pdbs?.length.toLocaleString() ?? "—"} unique
-                  structures by annotation.
+                  The ten largest categories of the hydrolase catalog; the
+                  rest are grouped as Other.
                 </p>
               </div>
               <span className="blue-dot" aria-hidden="true" />
             </div>
-            <ContentSiderLayout
-              defaultSelectedKeys={selectedKey}
-              items={siderItems}
-              onClick={(menuObject) => setSelectedKey(menuObject.key)}
-            >
-              <div className="chart-frame">
-                {pdbs && selectedKey ? (
-                  <PieChart
-                    data={getPieChartData(selectedKey, pdbs)}
-                    title={nameMapping[selectedKey]}
-                  />
-                ) : null}
-              </div>
-            </ContentSiderLayout>
+            <SummaryDistribution />
           </div>
         </section>
 
