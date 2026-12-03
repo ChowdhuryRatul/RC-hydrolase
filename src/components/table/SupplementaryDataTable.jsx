@@ -3,6 +3,7 @@ import { Alert, Button, Input, Space, Table, Tooltip } from "antd";
 import { ExportOutlined, SearchOutlined } from "@ant-design/icons";
 
 import "./styles.css";
+import EcNumbers from "../EcNumbers";
 import {
   downloadRowsAsCsv,
   rcsbStructureViewUrl,
@@ -147,7 +148,7 @@ const SupplementaryDataTable = () => {
       ...searchable("EC_number", "EC number"),
       sorter: byText("EC_number"),
       sortOrder: sortOrder("EC_number"),
-      render: showList,
+      render: (value) => <EcNumbers value={value} />,
       ellipsis: true,
     },
     {
