@@ -36,6 +36,15 @@ const RootLayout = () => {
             <HomeOutlined aria-hidden="true" />
           </NavLink>
 
+          <NavLink
+            className={({ isActive }) =>
+              isActive ? "rc-pill active" : "rc-pill"
+            }
+            to="/monomer"
+          >
+            Monomer hydrolase active shells
+          </NavLink>
+
           <details className="rc-nav-dropdown" ref={guideRef}>
             <summary>Guide</summary>
             <div className="rc-nav-panel">
@@ -63,7 +72,10 @@ const RootLayout = () => {
               </ol>
               <p>
                 In the database table, click a PDB ID to view its 3D structure
-                at RCSB PDB.
+                at RCSB PDB, or an EC number to open its IUBMB entry. The
+                Monomer hydrolase active shells tab shows each monomer&apos;s 5,
+                10 and 15 Å active shells side by side, with similar
+                structures.
               </p>
             </div>
           </details>

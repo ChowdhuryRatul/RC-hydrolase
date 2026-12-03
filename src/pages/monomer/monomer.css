@@ -1,0 +1,212 @@
+/* Monomer hydrolase active shells (list and structure pages). */
+
+.monomer-page .section-head {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.record-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.record-note {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.monomer-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.download-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.download-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.download-list small {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+/* Three active-shell viewers side by side. */
+.shell-card,
+.similarity-card {
+  margin-top: 18px;
+  padding: 18px;
+}
+
+.shell-heading,
+.similarity-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.shell-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.shell-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shell-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shell-panel {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.shell-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.shell-panel-head strong {
+  display: block;
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.shell-panel-head span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.shell-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f8fb;
+}
+
+.shell-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.shell-canvas canvas {
+  border-radius: inherit;
+}
+
+.shell-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shell-status {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #666666;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* Similarity table */
+.similarity-toolbar {
+  flex-wrap: wrap;
+}
+
+.similarity-filters {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.similarity-filters .ant-input-affix-wrapper {
+  width: 200px;
+}
+
+.similarity-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.missing-value {
+  color: #bbbbbb;
+}
+
+@media (max-width: 1080px) {
+  .monomer-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .shell-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .monomer-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .record-actions {
+    justify-content: flex-start;
+  }
+
+  .shell-card,
+  .similarity-card {
+    padding: 14px;
+  }
+}
