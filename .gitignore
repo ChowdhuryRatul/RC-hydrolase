@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 /src/assets/db/*
+# Python
+__pycache__/
